@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('sum of Due values should be correct', async ({ page }) => {
-  await page.locator('[href="/tables"]').click();
+  await page.getByRole('link', {name: 'Sortable Data Tables'}).click();
 
   // get Due column elements
   

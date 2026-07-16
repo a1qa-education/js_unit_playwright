@@ -8,9 +8,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('populated text should be displayed in dynamic control', async ({ page }) => {
-  await page.locator('//*[@href="/dynamic_controls"]').click();
+  await page.getByRole('link', { name: 'Dynamic Controls' }).click();
 
-  await page.locator('//button[text() = "Enable"]').click();
+  await page.getByRole('button', { name: 'Enable' }).click();
 
   const inputField = page.locator('#input-example input');
 

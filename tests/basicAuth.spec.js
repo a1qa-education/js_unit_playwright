@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('basic auth works', async ({ page }) => {
-  await page.locator('[href="/basic_auth"]').click();
+  await page.getByRole('link', {name: 'Basic Auth' }).click();
   
   // Verify that successfulMessage is displayed
 

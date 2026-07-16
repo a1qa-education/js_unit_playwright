@@ -10,11 +10,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('file should be uploaded', async ({ page }) => {
-  await page.locator('[href="/upload"]').click();
+  await page.getByRole('link', { name: 'File Upload' }).click();
 
   // upload file with fullPathToFile path
   
-  await page.locator('#file-submit').click();
+  await page.getByRole('button', { name: 'Upload' }).click();
 
   const uploadedFiles = page.locator('#uploaded-files');
   // expect that fileName on Upload page is correct

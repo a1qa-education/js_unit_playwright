@@ -15,9 +15,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('file should be downloaded', async ({ page }) => {
-  await page.locator('[href="/download"]').click();
+  await page.getByRole('link', { name: 'File Download', exact: true }).click();
   
-  const fileLink = page.locator(`[href="download/${fileName}"]`);
+  const fileLink = page.getByRole('link', { name: fileName, exact: true });
   const downloadedFilePath = path.join(downloadDir, fileName);
 
   // wait until the file is fully downloaded along the specific downloadedFilePath
