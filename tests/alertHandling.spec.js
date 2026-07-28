@@ -8,7 +8,7 @@ test.beforeEach(async ( { page }) => {
 });
 
 test('successful message should be displayed after alert handling', async ({ page }) => {
-  await page.locator('[href="/javascript_alerts"]').click();
+  await page.getByRole('link', { name: 'JavaScript Alerts' }).click();
 
   // accept alert
   
